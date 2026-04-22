@@ -1,0 +1,41 @@
+from django.urls import path
+
+from .views import (
+    interview_chat_view,
+    interview_generate_view,
+    interview_detail_view,
+    interviews_view,
+    jobs_view,
+    login_view,
+    match_view,
+    match_all_view,
+    matches_view,
+    match_detail_view,
+    match_invite_view,
+    me_view,
+    register_view,
+    resume_detail_view,
+    resume_upload_view,
+    resumes_view,
+    job_detail_view,
+)
+
+urlpatterns = [
+    path("auth/register/", register_view),
+    path("auth/login/", login_view),
+    path("auth/me/", me_view),
+    path("jobs/", jobs_view),
+    path("jobs/<int:job_id>/", job_detail_view),
+    path("resumes/", resumes_view),
+    path("resumes/<int:resume_id>/", resume_detail_view),
+    path("resumes/upload/", resume_upload_view),
+    path("match/", match_view),
+    path("match-all/", match_all_view),
+    path("matches/", matches_view),
+    path("matches/<int:match_id>/", match_detail_view),
+    path("matches/<int:match_id>/invite/", match_invite_view),
+    path("interviews/start/", interview_generate_view),
+    path("interviews/<int:session_id>/", interview_detail_view),
+    path("interviews/<int:session_id>/chat/", interview_chat_view),
+    path("interviews/", interviews_view),
+]
